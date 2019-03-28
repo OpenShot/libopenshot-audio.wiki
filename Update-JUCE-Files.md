@@ -10,6 +10,7 @@ In order to manually enable GPLv3-mode for JUCE, we need to edit the following f
 
 ```
 #define JUCER_ENABLE_GPL_MODE 1
+#define JUCE_WEB_BROWSER 0
 ```
 
 ## 3. Build Projucer Executable
