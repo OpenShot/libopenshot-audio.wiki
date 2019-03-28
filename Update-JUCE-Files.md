@@ -17,5 +17,5 @@ Next, we need to actually build the `./Projucer` executable ourselves (with GPLv
 
 ```
 cd ~/JUCE/extras/Projucer/Builds/LinuxMakefile
-make
+make CFLAGS="-I/usr/include/freetype2"
 ```
