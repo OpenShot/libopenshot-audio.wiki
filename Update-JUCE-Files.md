@@ -5,7 +5,14 @@ This document contains all the steps needed to update the JUCE source files cont
 ## 1. Download Latest JUCE
 First, let's grab the [latest version](https://shop.juce.com/get-juce/download) of JUCE. Extract this *.zip file into a folder with this path: `/home/USER/JUCE/`. 
 
-## 2. Build Projucer Executable
+## 2. Enable GPL Mode (for Projucer)
+In order to manually enable GPL-mode for JUCE, we need to edit the following file: `JUCE\extras\Projucer\JuceLibraryCode\AppConfig.h`. Update the following line:
+
+```
+#define JUCER_ENABLE_GPL_MODE 1
+```
+
+## 3. Build Projucer Executable
 Next, we need to actually build the `./Projucer` executable ourselves (with GPLv3 mode enabled). The `./Projucer` executable which comes prebuilt will not allow GPLv3 usage. Run the following commands:
 
 ```
