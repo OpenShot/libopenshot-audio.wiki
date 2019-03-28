@@ -3,10 +3,10 @@
 This document contains all the steps needed to update the JUCE source files contained in libopenshot. JUCE is an audio framework for recording, effects, and playback, and is used by libopenshot for those purposes. JUCE ships with an executable (Projucer) designed specifically to update itself (the JUCE source files). Then we usually apply a small set of changes needed for successful compilation on our build servers.
 
 ## 1. Download Latest JUCE
-First, let's grab the [latest version](https://shop.juce.com/get-juce/download) of JUCE. Extract this *.zip file into a folder with this path: `/home/USER/JUCE/`. 
+First, let's grab the [latest version](https://shop.juce.com/get-juce/download) of JUCE. Extract this *.zip file into a folder with this path: `/home/USER/JUCE/`.
 
 ## 2. Enable GPL Mode (for Projucer)
-In order to manually enable GPL-mode for JUCE, we need to edit the following file: `JUCE\extras\Projucer\JuceLibraryCode\AppConfig.h`. Update the following line:
+In order to manually enable GPLv3-mode for JUCE, we need to edit the following file: `JUCE\extras\Projucer\JuceLibraryCode\AppConfig.h`. Update the following line:
 
 ```
 #define JUCER_ENABLE_GPL_MODE 1
@@ -17,5 +17,5 @@ Next, we need to actually build the `./Projucer` executable ourselves (with GPLv
 
 ```
 cd ~/JUCE/extras/Projucer/Builds/LinuxMakefile
-JUCER_ENABLE_GPL_MODE=1 make
+make
 ```
