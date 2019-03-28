@@ -8,6 +8,7 @@ OpenShot Audio Library (http://www.openshot.org), is a free, open-source C++ lib
    1. [Issue Management and Workflow](https://github.com/OpenShot/openshot-qt/wiki/Issue-Management)
    1. [Become a Developer](https://github.com/OpenShot/openshot-qt/wiki/Become-a-Developer)
 1. Product
+   1. [Update JUCE Files](Update-JUCE-Files) (audio source files)
    1. Build Instructions
       1. [Linux](https://github.com/OpenShot/libopenshot/wiki/Linux-Build-Instructions)
       1. [Mac](https://github.com/OpenShot/libopenshot/wiki/Mac-Build-Instructions)
