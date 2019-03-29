@@ -6,11 +6,29 @@ This document contains all the steps needed to update the JUCE source files cont
 First, let's grab the [latest version](https://shop.juce.com/get-juce/download) of JUCE. Extract this *.zip file into a folder with this path: `/home/USER/JUCE/`.
 
 ## 2. Enable GPL Mode (for Projucer)
-In order to manually enable GPLv3-mode for JUCE, we need to edit the following file: `JUCE\extras\Projucer\JuceLibraryCode\AppConfig.h`. Update the following line:
+In order to manually enable GPLv3-mode for JUCE, we need to edit the following file: `JUCE/extras/Projucer/JuceLibraryCode/AppConfig.h`. Make the following changes:
+```diff
+--- a/extras/Projucer/JuceLibraryCode/AppConfig.h
++++ b/extras/Projucer/JuceLibraryCode/AppConfig.h
+@@ -32,7 +32,7 @@
+ // BEGIN SECTION A
+ 
+ #ifndef JUCER_ENABLE_GPL_MODE
+- #define JUCER_ENABLE_GPL_MODE 0
++ #define JUCER_ENABLE_GPL_MODE 1
+ #endif
+ 
+ // END SECTION A
+@@ -178,7 +178,7 @@
+ // juce_gui_extra flags:
+ 
+ #ifndef    JUCE_WEB_BROWSER
+- //#define JUCE_WEB_BROWSER 1
++ #define JUCE_WEB_BROWSER 0
+ #endif
 
-```
-#define JUCER_ENABLE_GPL_MODE 1
-#define JUCE_WEB_BROWSER 0
+ 
+ #ifndef    JUCE_ENABLE_LIVE_CONSTANT_EDITOR
 ```
 
 ## 3. Build Projucer Executable
@@ -18,5 +36,6 @@ Next, we need to actually build the `./Projucer` executable ourselves (with GPLv
 
 ```
 cd ~/JUCE/extras/Projucer/Builds/LinuxMakefile
-make CFLAGS="-I/usr/include/freetype2"
+make
 ```
+If you encounter any errors finding dependencies, you can also try the following command, which appends additional CFLAGS for make: `$(shell pkg-config --cflags freetype2 x11 xext xinerama webkit2gtk-4.0 gtk+-x11-3.0)`.
